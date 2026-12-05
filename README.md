@@ -16,6 +16,7 @@ For each port, the scanner tries to open a TCP connection with a timeout and rea
 
 - Quick scan: ports 1 to 1023 (well-known ports)
 - Full scan: ports 1 to 65535
+- Shows the likely service for each open port (22 → SSH, 80 → HTTP, 443 → HTTPS…)
 - Summary at the end: number of open, closed and filtered ports
 - Unexpected errors (invalid IP, no network…) stop the scan with a clear message
 
@@ -24,8 +25,8 @@ For each port, the scanner tries to open a TCP connection with a timeout and rea
 Requirements: Java 17 or later.
 
 ```bash
-javac src/PortScanner.java
-java -cp src PortScanner
+javac -d out src/PortScanner.java
+java -cp out PortScanner
 ```
 
 Then enter the target IP address and choose the scan type.
@@ -42,10 +43,10 @@ Port 8000 should appear as open.
 
 - [x] Scan a single port (open / closed / filtered)
 - [x] Scan a range of ports with a summary
-- [ ] Refactor the scan loop into a reusable method
+- [x] Refactor the scan loop into a reusable method
+- [x] Show the likely service for each open port (22 → SSH, 80 → HTTP…)
 - [ ] Multithreading to scan many ports in parallel
 - [ ] Command-line arguments (target, port range, timeout)
-- [ ] Show the likely service for each open port (22 → SSH, 80 → HTTP…)
 
 ## Legal notice
 
